@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aldine Library — A Sanctuary for Reading & Living Archives</title>
+  <meta
+    name="description"
+    content="Explore The Aldine Library's curated catalogue of 184,200 volumes, rare botanical manuscripts, sunlit reading rooms, and intimate evening literary salons."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231b2f25' stroke-width='2'%3E%3Cpath d='M5 26V13C5 7.477 9.925 3 16 3s11 4.477 11 10v13'/%3E%3Cpath d='M16 9v17'/%3E%3Cline x1='3' y1='26' x2='29' y2='26'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Newsreader (editorial serif), Inter (clean UI sans), IBM Plex Mono (shelfmarks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- ======================================================================
+       Header
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="The Aldine Library Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <path d="M5 26V13C5 7.477 9.925 3 16 3s11 4.477 11 10v13" />
+          <path d="M16 9v17" />
+          <path d="M9.5 26c0-4 3-6 6.5-6s6.5 2 6.5 6" />
+          <line x1="3" y1="26" x2="29" y2="26" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">The Aldine</span>
+          <span class="brand-sub">Est. 1894 · Library</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#catalogue" class="nav-link">Catalogue</a>
+        <a href="#exhibitions" class="nav-link">Exhibitions</a>
+        <a href="#spaces" class="nav-link">Reading Rooms</a>
+        <a href="#program" class="nav-link">Program</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="open-search-btn"
+          aria-label="Search library (Press slash or Command K)"
+          title="Search catalogue (/)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="Switch to Evening Reading Lamp theme"
+          title="Toggle reading lamp mode"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <circle cx="12" cy="12" r="4.5" />
+            <line x1="12" y1="2" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="22" />
+            <line x1="4.22" y1="4.22" x2="6" y2="6" />
+            <line x1="18" y1="18" x2="19.78" y2="19.78" />
+            <line x1="2" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="22" y2="12" />
+            <line x1="4.22" y1="19.78" x2="6" y2="18" />
+            <line x1="18" y1="6" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="open-list-btn"
+          aria-label="Open reading list and holds"
+          title="Reading List & Holds"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1z" />
+          </svg>
+          <span class="badge-count" id="header-list-count" data-count="0">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm header-reserve-btn" data-open-reserve>
+          Reserve a Seat
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-toggle"
+          id="mobile-menu-open"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-backdrop" data-close-mobile></div>
+    <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="mobile-nav-head">
+        <span class="brand-name" style="font-size: 1.05rem;">The Aldine</span>
+        <button type="button" class="icon-btn" data-close-mobile aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#catalogue" class="mobile-nav-link" data-close-mobile>Catalogue</a>
+        <a href="#exhibitions" class="mobile-nav-link" data-close-mobile>Exhibitions</a>
+        <a href="#spaces" class="mobile-nav-link" data-close-mobile>Reading Rooms</a>
+        <a href="#program" class="mobile-nav-link" data-close-mobile>Program</a>
+        <a href="#membership" class="mobile-nav-link" data-close-mobile>Reader's Card</a>
+      </nav>
+      <div class="mobile-nav-footer">
+        <button type="button" class="btn btn-primary btn-full" data-open-reserve data-close-mobile>
+          Reserve a Reading Desk
+        </button>
+        <button type="button" class="btn btn-secondary btn-full" id="mobile-open-card" data-close-mobile>
+          Issue Reader's Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Main Content
+       ====================================================================== -->
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">14 Hawthorne Square · Civic Reading Sanctuary</span>
+            <h1 class="hero-headline">
+              A quiet house for <em>unhurried thought</em> and living archives.
+            </h1>
+          </div>
+
+          <div class="hero-aside">
+            <p class="hero-lead">
+              An architectural reference library and public salon dedicated to rare botanical
+              editions, architectural monographs, and open tables for daily study.
+            </p>
+
+            <div class="hero-search-wrap">
+              <form class="hero-search" id="hero-search-form" role="search" autocomplete="off">
+                <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                </svg>
+                <label for="hero-search-input" class="sr-only">Search catalogue</label>
+                <input
+                  id="hero-search-input"
+                  type="search"
+                  placeholder="Title, author, or call number…"
+                  aria-controls="hero-suggestions"
+                  aria-expanded="false"
+                />
+                <span class="hero-search-kbd" aria-hidden="true">/</span>
+                <button type="submit" class="btn btn-primary btn-sm">Find</button>
+              </form>
+              <div class="hero-suggestions" id="hero-suggestions" role="listbox" aria-label="Catalogue suggestions"></div>
+            </div>
+
+            <div class="hero-quick-links">
+              <span>Browse:</span>
+              <button type="button" class="hero-quick-chip" data-jump-category="Architecture">Architecture</button>
+              <button type="button" class="hero-quick-chip" data-jump-category="Rare Manuscripts">Rare Folios</button>
+              <button type="button" class="hero-quick-chip" data-jump-category="Natural History">Natural History</button>
+              <button type="button" class="hero-quick-chip" data-jump-category="Literature">Literature</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media-frame">
+          <img
+            src="assets/library-hero.jpg"
+            alt="Soaring limestone arches and dark walnut bookshelves in the sunlit Main Reading Hall of The Aldine Library"
+          />
+        </figure>
+
+        <div class="hero-caption-bar">
+          <span>Main Reading Hall · East Gallery · Open to the public without fee</span>
+          <span class="status-live" id="hero-live-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-live-status-text">Open Today · 08:00 – 21:00</span>
+          </span>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-item">
+            <span class="ledger-value">184,200</span>
+            <span class="ledger-label">Catalogued Volumes</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">4,610</span>
+            <span class="ledger-label">Rare Manuscripts &amp; Folios</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">70 Desks</span>
+            <span class="ledger-label">Across Three Quiet Rooms</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-value">Est. 1894</span>
+            <span class="ledger-label">Independent Civic Trust</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalogue Section -->
+    <section class="section" id="catalogue">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">The Collection</span>
+            <h2 class="section-title">Selected Catalogue</h2>
+          </div>
+          <p class="section-subtitle">
+            Browse a curated shelf from our lending stacks, climate-controlled rare vaults, and
+            open-access digital facsimiles. Select any volume for full dossier, citations, and holds.
+          </p>
+        </div>
+
+        <div class="catalogue-tabs" role="tablist" aria-label="Filter collection by subject" id="catalogue-tabs">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="All">
+            All Volumes
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Literature">
+            Literature
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Architecture">
+            Architecture
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Philosophy">
+            Philosophy
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Natural History">
+            Natural History
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="Rare Manuscripts">
+            Rare Manuscripts
+          </button>
+        </div>
+
+        <div class="catalogue-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter by access format" id="format-filters">
+            <button type="button" class="pill-btn is-active" data-format="all">All Access</button>
+            <button type="button" class="pill-btn" data-format="available">On Shelf</button>
+            <button type="button" class="pill-btn" data-format="reading-room">Reading Room Only</button>
+            <button type="button" class="pill-btn" data-format="digital">Digital Facsimile</button>
+          </div>
+
+          <div class="catalogue-meta-controls">
+            <span class="catalogue-count" id="catalogue-count">12 volumes</span>
+            <label for="catalogue-sort" class="sr-only">Sort volumes</label>
+            <select id="catalogue-sort" class="sort-select">
+              <option value="featured">Curator's Pick</option>
+              <option value="year-asc">Year: Oldest First</option>
+              <option value="year-desc">Year: Newest First</option>
+              <option value="title-asc">Title: A – Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filter-bar" id="active-filter-bar">
+          <span id="active-filter-text"></span>
+          <button type="button" class="link-editorial" id="clear-search-btn" style="font-size: 0.8rem;">
+            Clear search
+          </button>
+        </div>
+
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Current Exhibition & Special Collections -->
+    <section class="section section-linen" id="exhibitions">
+      <div class="container">
+        <div class="exhibition-grid">
+          <div class="exhibition-media reveal">
+            <figure class="exhibition-img-main">
+              <img
+                src="assets/rare-manuscript.jpg"
+                alt="Open antique illustrated botanical and architectural folio resting on cream linen beside tortoiseshell glasses"
+              />
+            </figure>
+            <figure class="exhibition-img-secondary">
+              <img
+                src="assets/cloth-books-stack.jpg"
+                alt="Curated stack of cloth-bound archival hardcover books in muted forest, linen, clay, navy, and ochre"
+              />
+            </figure>
+          </div>
+
+          <div class="exhibition-copy reveal">
+            <span class="eyebrow">Winter Exhibition · Vault I Gallery</span>
+            <h2 class="exhibition-title">
+              Notes from the Herbarium: <em>Mediterranean Flora in Print</em>
+            </h2>
+            <p class="exhibition-body">
+              Spanning 1620 to 1890, our current exhibition brings together fragile pressed plant
+              specimens, hand-mixed iron-gall recipe codices, and copperplate architectural folios
+              tracing how early naturalists preserved vanishing coastal landscapes on rag paper.
+            </p>
+
+            <dl class="exhibition-details">
+              <div class="detail-pair">
+                <dt>On View</dt>
+                <dd>Through March 28, 2027</dd>
+              </div>
+              <div class="detail-pair">
+                <dt>Location</dt>
+                <dd>North Cloister · Vault I</dd>
+              </div>
+              <div class="detail-pair">
+                <dt>Admission</dt>
+                <dd>Complimentary Entry</dd>
+              </div>
+              <div class="detail-pair">
+                <dt>Lead Curator</dt>
+                <dd>Dr. Claire Moreau</dd>
+              </div>
+            </dl>
+
+            <div class="exhibition-actions">
+              <button type="button" class="btn btn-primary" id="open-exhibition-btn">
+                Read Exhibition Dossier
+              </button>
+              <button type="button" class="link-editorial" data-jump-category="Rare Manuscripts">
+                View Rare Manuscripts
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reading Rooms & Quiet Spaces -->
+    <section class="section" id="spaces">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Architecture of Silence</span>
+            <h2 class="section-title">Reading Rooms</h2>
+          </div>
+          <p class="section-subtitle">
+            Each room is proportioned for a distinct cadence of work—from sunlit morning drafting
+            to vault consultation under museum-grade low-UV lighting.
+          </p>
+        </div>
+
+        <div class="spaces-layout">
+          <div class="space-selector reveal" id="space-selector" role="tablist" aria-label="Choose a reading room"></div>
+
+          <div class="space-preview reveal" id="space-preview">
+            <figure class="space-image-frame" id="space-image-frame">
+              <img class="space-slide is-active" data-space-slide="rotunda" src="assets/rotunda-room.jpg" alt="Circular limestone library rotunda reading room with sunlit arched windows and curved oak desks" />
+              <img class="space-slide" data-space-slide="conservatory" src="assets/conservatory-room.jpg" alt="Glass-enclosed library conservatory reading room overlooking olive trees in a quiet courtyard" />
+              <img class="space-slide" data-space-slide="archive" src="assets/archive-vault.jpg" alt="Intimate smoked-oak rare books archive room with brass rolling ladder and linen clamshell boxes" />
+            </figure>
+
+            <dl class="space-spec-strip" id="space-spec-strip"></dl>
+
+            <div class="space-preview-foot">
+              <p class="space-note" id="space-preview-note"></p>
+              <button type="button" class="btn btn-primary" id="reserve-selected-space-btn">
+                Reserve a Desk Here
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Literary Program & Salons -->
+    <section class="section section-linen" id="program">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Salons &amp; Public Lectures</span>
+            <h2 class="section-title">Winter Program</h2>
+          </div>
+          <div class="filter-pills" id="event-filters" role="group" aria-label="Filter events by category">
+            <button type="button" class="pill-btn is-active" data-event-cat="All">All Events</button>
+            <button type="button" class="pill-btn" data-event-cat="Lecture">Lecture</button>
+            <button type="button" class="pill-btn" data-event-cat="Reading">Reading</button>
+            <button type="button" class="pill-btn" data-event-cat="Workshop">Workshop</button>
+            <button type="button" class="pill-btn" data-event-cat="Exhibition Tour">Exhibition Tour</button>
+          </div>
+        </div>
+
+        <div class="program-layout">
+          <aside class="program-visual reveal">
+            <figure class="program-img-frame">
+              <img
+                src="assets/literary-salon.jpg"
+                alt="Evening walnut-paneled literary salon illuminated by brass pendant lamps"
+              />
+            </figure>
+            <p class="program-caption">
+              Evenings at The Walnut Salon gather authors, translators, and bookbinders beneath the
+              east mezzanine. Seating is intimate; advance reservation is kindly encouraged.
+            </p>
+          </aside>
+
+          <div class="program-list reveal" id="program-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader's Card Membership -->
+    <section class="section" id="membership">
+      <div class="container">
+        <div class="membership-grid">
+          <div class="membership-copy reveal">
+            <span class="eyebrow">Complimentary &amp; Visiting Access</span>
+            <h2 class="section-title">Carry a Reader's Card</h2>
+            <p class="section-subtitle">
+              Whether borrowing contemporary translations for the week, consulting vaulted folios, or
+              accessing our digitized archive remotely, membership begins in under a minute.
+            </p>
+
+            <ul class="membership-perks">
+              <li>Borrow up to eight clothbound volumes for twenty-eight days</li>
+              <li>Advance desk reservations across The Rotunda, Conservatory &amp; Silent Archive</li>
+              <li>High-resolution digital facsimile downloads and formatted citations</li>
+              <li>Priority seating invitations for evening Walnut Salon readings</li>
+            </ul>
+
+            <div class="exhibition-actions">
+              <button type="button" class="btn btn-primary" id="open-card-modal-btn">
+                Issue Your Digital Card
+              </button>
+              <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);" id="member-status-caption">
+                Resident cards are complimentary
+              </span>
+            </div>
+          </div>
+
+          <div class="card-stage reveal">
+            <div class="reader-card" id="preview-reader-card" aria-label="Digital Reader's Card Preview">
+              <div class="reader-card-top">
+                <div>
+                  <span class="reader-card-brand">The Aldine</span>
+                  <span class="reader-card-sub">Reader's Pass · Est. 1894</span>
+                </div>
+                <span class="reader-card-tier" id="preview-card-tier">Resident Reader</span>
+              </div>
+
+              <div class="reader-card-holder">
+                <span class="reader-card-label">Cardholder</span>
+                <div class="reader-card-name" id="preview-card-name">Amélie Moreau</div>
+              </div>
+
+              <div class="reader-card-bottom">
+                <span id="preview-card-id">AL-1894-0428</span>
+                <span>Valid Thru 2029</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-newsletter-title">The Monthly Dispatch</h2>
+          <p class="footer-desc">
+            A single quiet letter on the first Tuesday of each month: new acquisitions, archival
+            essays, and invitations to upcoming salon evenings.
+          </p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="you@domain.com"
+              required
+            />
+            <button type="submit" class="btn btn-brass btn-sm">Subscribe</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Collection</h3>
+          <ul class="footer-links">
+            <li><a href="#catalogue" data-jump-category="All">Full Catalogue</a></li>
+            <li><a href="#catalogue" data-jump-category="Rare Manuscripts">Rare Manuscripts</a></li>
+            <li><a href="#catalogue" data-jump-category="Architecture">Architectural Folios</a></li>
+            <li><a href="#exhibitions">Current Exhibition</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Visiting</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-open-reserve>Reserve a Desk</button></li>
+            <li><a href="#spaces">Reading Rooms</a></li>
+            <li><a href="#program">Salon Calendar</a></li>
+            <li><button type="button" id="footer-card-btn">Reader's Card</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Hours &amp; Address</h3>
+          <div class="footer-open-badge" id="footer-open-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="footer-open-text">Open Now</span>
+          </div>
+          <p class="footer-hours">
+            14 Hawthorne Square<br />
+            Daily: 08:00 – 21:00<br />
+            Vault Archive: Tue–Sun, 10:00 – 18:00<br />
+            readingroom@aldine-library.org
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Aldine Library Trust. All rights reserved.</span>
+        <span class="mono" style="font-size: 0.7rem;">Set in Newsreader, Inter &amp; IBM Plex Mono</span>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">The Aldine</div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Overlays, Slide-over Drawers & Modals
+       ====================================================================== -->
+
+  <!-- Book Dossier Drawer -->
+  <div class="overlay" id="book-drawer" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dossier-drawer-title">
+      <div class="drawer-header">
+        <span class="drawer-title" id="dossier-drawer-title">Volume Dossier</span>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Close volume dossier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="book-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Reading List & Active Holds Drawer -->
+  <div class="overlay" id="list-drawer" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="list-drawer-title">
+      <div class="drawer-header">
+        <span class="drawer-title" id="list-drawer-title">Personal Shelf</span>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Close personal shelf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="list-tabs" role="tablist">
+        <button type="button" class="list-tab is-active" data-list-tab="saved" role="tab" aria-selected="true">
+          Reading List (<span id="tab-saved-count">0</span>)
+        </button>
+        <button type="button" class="list-tab" data-list-tab="holds" role="tab" aria-selected="false">
+          Active Holds (<span id="tab-holds-count">0</span>)
+        </button>
+      </div>
+      <div class="drawer-body" id="list-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Global Quick Search Modal (Cmd+K / /) -->
+  <div class="overlay overlay--center" id="search-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <div class="modal-panel search-modal-panel" role="dialog" aria-modal="true" aria-label="Global catalogue search">
+      <div class="search-modal-input-wrap">
+        <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <label for="global-search-input" class="sr-only">Search books, rooms, and events</label>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Search volumes, authors, call numbers, or salon talks…"
+          autocomplete="off"
+        />
+        <button type="button" class="hero-search-kbd" data-close-overlay>ESC</button>
+      </div>
+      <div class="search-results-list" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Reserve a Reading Desk Modal -->
+  <div class="overlay overlay--center" id="reserve-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.35rem;">Desk Reservation</span>
+          <h2 class="modal-title" id="reserve-modal-title">Reserve a Reading Desk</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Close reservation dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="reserve-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Reader's Card Application Modal -->
+  <div class="overlay overlay--center" id="card-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <div class="modal-panel modal-panel--wide" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.35rem;">Library Membership</span>
+          <h2 class="modal-title" id="card-modal-title">Issue Your Reader's Card</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Close membership dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="card-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Exhibition Dossier Modal -->
+  <div class="overlay overlay--center" id="exhibition-modal" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <div class="modal-panel modal-panel--wide" role="dialog" aria-modal="true" aria-labelledby="exhibition-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.35rem;">Vault I · Winter Exhibition</span>
+          <h2 class="modal-title" id="exhibition-modal-title">Notes from the Herbarium</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Close exhibition dossier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="exhibition-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
